@@ -309,7 +309,7 @@ private:
             TfPyLock lock;
             return pxr_boost::python::object(_context);
 #else
-            return {};
+            return Tf_PyObjWrapperFromHeldObject(typeid(_context), &_context);
 #endif
         }
 
